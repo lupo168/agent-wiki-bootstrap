@@ -8,6 +8,14 @@
 
 ---
 
+> ⚠️ **这个仓库（`agent-wiki-bootstrap`）本身不包含任何记忆内容，它只是"造轮子的工具"。**
+> 运行下面的脚本会**另外**创建一个新仓库（默认叫 `agent-wiki`），记忆才存在那个新仓库里。
+> 如果你想把"已经积累了记忆的仓库"分享给别人/别的 agent，发的应该是那个 **`agent-wiki`** 仓库的地址，
+> 而不是这个工具仓库的地址——把这个仓库地址发给 agent，对方只会拿到一个"能帮别人建记忆库的脚本"，
+> 不会自动获得任何已有记忆。两者的区分见 [`docs/PROMPTS.md`](docs/PROMPTS.md)。
+
+---
+
 ## 这是什么
 
 AI agent 每次对话结束，记忆就清零了。这个工具解决的问题很简单：
@@ -81,10 +89,11 @@ agent-wiki/
     └── syntheses/
 ```
 
-## 怎么让新的 agent 接着用
+## 怎么让新的 agent 接着用（用的是生成出来的 `agent-wiki`，不是这个工具仓库）
 
-仓库建好之后，任何时候开新对话，把下面这段话（连同你的 token）发给 agent
-即可，agent 读完仓库里的 `AGENT.md` 就知道全部规则了：
+用脚本建好 `agent-wiki` 之后，之后任何时候开新对话，把 **那个新仓库** 的地址
+（连同一个有权限的 token）发给 agent 即可，agent 读完 `agent-wiki` 里的
+`AGENT.md` 就知道全部规则了：
 
 ```
 这是我的 agent 持久记忆仓库：https://github.com/<你的用户名>/agent-wiki
@@ -95,7 +104,11 @@ Token: ghp_xxxxxxxxxxxx
 这次对话结束前把内容存进 raw/、提炼进 wiki/、更新 index 和 log，然后 commit push。
 ```
 
-更多现成的启动词见 [`docs/PROMPTS.md`](docs/PROMPTS.md)。
+注意这里的地址是 `.../agent-wiki`（内容仓库），**不是** `.../agent-wiki-bootstrap`
+（当前这个工具仓库）。分不清两者的区别时，先看下一节的对照表。
+
+更多现成的启动词、以及"分发工具 vs 分发记忆"的完整对照见
+[`docs/PROMPTS.md`](docs/PROMPTS.md)。
 
 ## 局限性 / 不适合的场景
 
